@@ -13,9 +13,9 @@ Herbert Kociemba's two-phase algorithm, as cubejs 1.3.2 implements it (`twophase
 - **An extra phase-1 pruning table.** Besides the usual slice/flip and slice/twist tables, the solver builds the combined (flip, twist) distance table at startup. Taking the max of the three tightens the phase-1 lower bound, so the search reaches deeper phase-1 depths within a fixed node budget and finds shorter solutions.
 - **All three axes.** The two-phase subgroup is tied to the U/D axis, so a solution that passes through that subgroup can be longer than one passing through another axis's subgroup. The solver rotates each cube (`rot.mjs`) so that the R/L axis and the F/B axis take the U/D role in turn, solves all three, and keeps the shortest solution.
 
-Each axis gets a fixed node budget (8,000,000 search nodes), so the run is deterministic: it counts nodes, never the clock, and two executions write the same bytes. If no axis finds a solution within its budget, the solver falls back to the house baseline's own first solution of at most 22 moves, so every instance is always answered.
+Each axis gets a fixed node budget (8,000,000 search nodes), so the run is deterministic: it counts nodes, never the clock, and two executions write the same bytes. The solver runs in two passes: pass 1 solves every cube under the three axes, and pass 2 takes every cube still at 20 moves and re-solves it on the first axis that found that 20, with 48,000,000 nodes — deep enough to reach the phase-1 depth-13 solutions with a 6-move phase 2 that a pass-1 budget does not reach. If no axis finds a solution within its budget, the solver falls back to the house baseline's own first solution of at most 22 moves, so every instance is always answered.
 
-On the kit's practice set the solver finds 18–20-move solutions (practice score **697,331**, vs **585,405** for the house baseline's two-phase 1.0.0) in about 16 seconds.
+On the kit's practice set the solver finds 18–20-move solutions (practice score **702,863**, vs **585,405** for the house baseline's two-phase 1.0.0) in about 27 seconds.
 
 ## Files
 
